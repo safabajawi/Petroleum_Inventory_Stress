@@ -1,0 +1,245 @@
+file,variable,description,unit,role
+data/processed/jodi_monthly_43_countries_2008_2025.csv,country,JODI reporting economy code,code,identifier
+data/processed/jodi_monthly_43_countries_2008_2025.csv,month,Monthly reporting period,YYYY-MM,identifier
+data/processed/jodi_monthly_43_countries_2008_2025.csv,crude_stocks_kbbl,"CRUDEOIL CLOSTLV closing stocks, KBBL",thousand barrels,source
+data/processed/jodi_monthly_43_countries_2008_2025.csv,refinery_intake_kbd,"CRUDEOIL REFINOBS average daily refinery intake, KBD",thousand barrels/day,source
+data/processed/jodi_monthly_43_countries_2008_2025.csv,refinery_intake_kbbl_month,"CRUDEOIL REFINOBS monthly refinery intake, KBBL",thousand barrels/month,source
+data/processed/jodi_monthly_43_countries_2008_2025.csv,coverage_days,"Archived descriptive stocks/daily intake, rounded to 9 significant digits; zero stock allowed in this field only",days,derived descriptive
+data/processed/jodi_monthly_43_countries_2008_2025.csv,study_positive_pair,Stocks and daily refinery intake both strictly positive,boolean,eligibility
+data/processed/jodi_monthly_43_countries_2008_2025.csv,coverage_computable,Stocks observed and daily refinery intake strictly positive; allows reported zero stocks,boolean,eligibility
+data/processed/jodi_monthly_43_countries_2008_2025.csv,crude_production_kbbl_month,"CRUDEOIL INDPROD monthly crude oil production, KBBL",thousand barrels/month,source
+data/processed/jodi_monthly_43_countries_2008_2025.csv,crude_imports_kbbl_month,"CRUDEOIL TOTIMPSB monthly imports, KBBL",thousand barrels/month,source
+data/processed/jodi_monthly_43_countries_2008_2025.csv,crude_exports_kbbl_month,"CRUDEOIL TOTEXPSB monthly exports, KBBL",thousand barrels/month,source
+data/processed/jodi_monthly_43_countries_2008_2025.csv,assessment_stock,Original JODI ASSESSMENT_CODE of closing-stock KBBL value,JODI code,source metadata
+data/processed/jodi_monthly_43_countries_2008_2025.csv,assessment_intake,Original JODI ASSESSMENT_CODE of daily refinery-intake KBD value,JODI code,source metadata
+data/processed/jodi_monthly_43_countries_2008_2025.csv,source_snapshot,Snapshot identifier inherited from archived study input,text,provenance
+data/processed/us_eia_noaa_weekly.csv,date,Friday reporting date,YYYY-MM-DD,identifier
+data/processed/us_eia_noaa_weekly.csv,imports_kbpd,EIA WCRIMUS2 U.S. crude oil imports,thousand barrels/day,source
+data/processed/us_eia_noaa_weekly.csv,stocks_kbbl,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR,thousand barrels,source
+data/processed/us_eia_noaa_weekly.csv,production_kbpd,EIA WCRFPUS2 U.S. crude oil field production,thousand barrels/day,source
+data/processed/us_eia_noaa_weekly.csv,refinery_util_pct,EIA WPULEUS3 U.S. refinery operable capacity utilization,percent,source
+data/processed/us_eia_noaa_weekly.csv,wti_usd_bbl,EIA RWTC Cushing WTI spot price FOB; raw weekly value,USD/barrel,source
+data/processed/us_eia_noaa_weekly.csv,refinery_crude_input_kbpd,EIA WCRRIUS2 U.S. refinery net crude oil inputs,thousand barrels/day,source
+data/processed/us_eia_noaa_weekly.csv,days_cover,Positive crude stocks divided by positive refinery inputs,days,derived
+data/processed/us_eia_noaa_weekly.csv,gulf_storm_observations,Count of storm-track records in union of Gulf region and the two proximity circles,count,derived exposure
+data/processed/us_eia_noaa_weekly.csv,gulf_unique_storms,Number of distinct storms in weekly exposure region,count,derived exposure
+data/processed/us_eia_noaa_weekly.csv,gulf_max_wind_kt,Maximum reported wind among exposure-region records,knots,derived exposure
+data/processed/us_eia_noaa_weekly.csv,gulf_hurricane_observations,Count of exposure-region track records with wind >=64 knots,count,derived exposure
+data/processed/us_eia_noaa_weekly.csv,offshore_near_observations,Count of track records within 350 km of illustrative offshore point,count,derived exposure
+data/processed/us_eia_noaa_weekly.csv,coast_near_observations,Count of track records within 250 km of illustrative coastal point,count,derived exposure
+data/model_inputs/jodi_origin_features.csv,quantile,Historical rolling empirical quantile used for the stress definition,fraction,identifier
+data/model_inputs/jodi_origin_features.csv,horizon,Forecast lead window,months,identifier
+data/model_inputs/jodi_origin_features.csv,country,JODI reporting economy code,code,identifier
+data/model_inputs/jodi_origin_features.csv,month,Forecast-origin reporting month,YYYY-MM,identifier
+data/model_inputs/jodi_origin_features.csv,coverage,Positive stocks divided by positive daily refinery intake; recomputed from source fields,days,target metadata
+data/model_inputs/jodi_origin_features.csv,coverage_threshold_days,"Country historical quantile over 24 preceding months, current excluded; minimum 18 valid months",days,target metadata
+data/model_inputs/jodi_origin_features.csv,rule_score,"1 minus current coverage/threshold; historical ranking baseline, not a classifier predictor",ratio,baseline
+data/model_inputs/jodi_origin_features.csv,label,"1 if an eligible origin crosses its frozen coverage threshold within the future horizon, otherwise 0",binary,target
+data/model_inputs/jodi_origin_features.csv,event_id,Country and first future threshold-crossing month; populated only for positive labels,text,outcome metadata
+data/model_inputs/jodi_origin_features.csv,coverage_gap,"Current coverage minus frozen threshold, divided by threshold",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,coverage_rank,Fraction of current plus preceding observations <= current coverage in 24-month rolling window; minimum 12 valid months,fraction,relative predictor
+data/model_inputs/jodi_origin_features.csv,cov_change_1,"Relative coverage change from one month earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,cov_change_3,"Relative coverage change from three months earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,stocks_share_intake,Current stocks divided by current monthly intake (daily intake times days in month),ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,production_share_intake,"Monthly production divided by monthly intake, clipped to [-20,20]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,imports_share_intake,"Monthly imports divided by monthly intake, clipped to [-20,20]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,exports_share_intake,"Monthly exports divided by monthly intake, clipped to [-20,20]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,season_sin,sin(2*pi*calendar_month/12),dimensionless,calendar predictor
+data/model_inputs/jodi_origin_features.csv,season_cos,cos(2*pi*calendar_month/12),dimensionless,calendar predictor
+data/model_inputs/jodi_origin_features.csv,stocks_chg1,"stocks relative change from 1 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,stocks_chg3,"stocks relative change from 3 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,stocks_rel12,"stocks relative deviation from mean of preceding 12 months, minimum 6 valid months; clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,intake_chg1,"intake relative change from 1 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,intake_chg3,"intake relative change from 3 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,intake_rel12,"intake relative deviation from mean of preceding 12 months, minimum 6 valid months; clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,production_chg1,"production relative change from 1 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,production_chg3,"production relative change from 3 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,production_rel12,"production relative deviation from mean of preceding 12 months, minimum 6 valid months; clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,imports_chg1,"imports relative change from 1 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,imports_chg3,"imports relative change from 3 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,imports_rel12,"imports relative deviation from mean of preceding 12 months, minimum 6 valid months; clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,exports_chg1,"exports relative change from 1 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,exports_chg3,"exports relative change from 3 month(s) earlier, clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,exports_rel12,"exports relative deviation from mean of preceding 12 months, minimum 6 valid months; clipped to [-5,5]",ratio,relative predictor
+data/model_inputs/jodi_origin_features.csv,abs_stocks,log1p of nonnegative stocks volume/rate (negative source values clipped to 0; missing preserved),log source units,absolute predictor
+data/model_inputs/jodi_origin_features.csv,abs_intake,log1p of nonnegative intake volume/rate (negative source values clipped to 0; missing preserved),log source units,absolute predictor
+data/model_inputs/jodi_origin_features.csv,abs_production,log1p of nonnegative production volume/rate (negative source values clipped to 0; missing preserved),log source units,absolute predictor
+data/model_inputs/jodi_origin_features.csv,abs_imports,log1p of nonnegative imports volume/rate (negative source values clipped to 0; missing preserved),log source units,absolute predictor
+data/model_inputs/jodi_origin_features.csv,abs_exports,log1p of nonnegative exports volume/rate (negative source values clipped to 0; missing preserved),log source units,absolute predictor
+data/model_inputs/jodi_origin_features.csv,last_outcome_month,Last month of forecast outcome window; not a predictor,YYYY-MM,metadata
+data/model_inputs/us_origin_features.csv,quantile,Historical rolling empirical quantile used for the stress definition,fraction,identifier
+data/model_inputs/us_origin_features.csv,horizon_weeks,Forecast lead window,weeks,identifier
+data/model_inputs/us_origin_features.csv,date,Forecast-origin Friday,YYYY-MM-DD,identifier
+data/model_inputs/us_origin_features.csv,imports_kbpd,EIA WCRIMUS2 U.S. crude oil imports,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_lag1,EIA WCRIMUS2 U.S. crude oil imports; value 1 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_lag2,EIA WCRIMUS2 U.S. crude oil imports; value 2 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_lag4,EIA WCRIMUS2 U.S. crude oil imports; value 4 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_lag8,EIA WCRIMUS2 U.S. crude oil imports; value 8 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_mean4,EIA WCRIMUS2 U.S. crude oil imports; rolling mean over 4 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_std4,EIA WCRIMUS2 U.S. crude oil imports; rolling sample SD over 4 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_mean8,EIA WCRIMUS2 U.S. crude oil imports; rolling mean over 8 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_std8,EIA WCRIMUS2 U.S. crude oil imports; rolling sample SD over 8 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_mean13,EIA WCRIMUS2 U.S. crude oil imports; rolling mean over 13 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_std13,EIA WCRIMUS2 U.S. crude oil imports; rolling sample SD over 13 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_pct1,EIA WCRIMUS2 U.S. crude oil imports; fractional change relative to 1 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,imports_kbpd_pct4,EIA WCRIMUS2 U.S. crude oil imports; fractional change relative to 4 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_lag1,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; value 1 week(s) earlier,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_lag2,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; value 2 week(s) earlier,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_lag4,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; value 4 week(s) earlier,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_lag8,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; value 8 week(s) earlier,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_mean4,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; rolling mean over 4 weeks including aligned origin,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_std4,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; rolling sample SD over 4 weeks including aligned origin,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_mean8,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; rolling mean over 8 weeks including aligned origin,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_std8,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; rolling sample SD over 8 weeks including aligned origin,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_mean13,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; rolling mean over 13 weeks including aligned origin,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_std13,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; rolling sample SD over 13 weeks including aligned origin,thousand barrels,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_pct1,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; fractional change relative to 1 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,stocks_kbbl_pct4,EIA WCESTUS1 U.S. ending crude oil stocks excluding SPR; fractional change relative to 4 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd,EIA WCRFPUS2 U.S. crude oil field production,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_lag1,EIA WCRFPUS2 U.S. crude oil field production; value 1 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_lag2,EIA WCRFPUS2 U.S. crude oil field production; value 2 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_lag4,EIA WCRFPUS2 U.S. crude oil field production; value 4 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_lag8,EIA WCRFPUS2 U.S. crude oil field production; value 8 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_mean4,EIA WCRFPUS2 U.S. crude oil field production; rolling mean over 4 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_std4,EIA WCRFPUS2 U.S. crude oil field production; rolling sample SD over 4 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_mean8,EIA WCRFPUS2 U.S. crude oil field production; rolling mean over 8 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_std8,EIA WCRFPUS2 U.S. crude oil field production; rolling sample SD over 8 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_mean13,EIA WCRFPUS2 U.S. crude oil field production; rolling mean over 13 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_std13,EIA WCRFPUS2 U.S. crude oil field production; rolling sample SD over 13 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_pct1,EIA WCRFPUS2 U.S. crude oil field production; fractional change relative to 1 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,production_kbpd_pct4,EIA WCRFPUS2 U.S. crude oil field production; fractional change relative to 4 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct,EIA WPULEUS3 U.S. refinery operable capacity utilization,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_lag1,EIA WPULEUS3 U.S. refinery operable capacity utilization; value 1 week(s) earlier,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_lag2,EIA WPULEUS3 U.S. refinery operable capacity utilization; value 2 week(s) earlier,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_lag4,EIA WPULEUS3 U.S. refinery operable capacity utilization; value 4 week(s) earlier,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_lag8,EIA WPULEUS3 U.S. refinery operable capacity utilization; value 8 week(s) earlier,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_mean4,EIA WPULEUS3 U.S. refinery operable capacity utilization; rolling mean over 4 weeks including aligned origin,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_std4,EIA WPULEUS3 U.S. refinery operable capacity utilization; rolling sample SD over 4 weeks including aligned origin,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_mean8,EIA WPULEUS3 U.S. refinery operable capacity utilization; rolling mean over 8 weeks including aligned origin,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_std8,EIA WPULEUS3 U.S. refinery operable capacity utilization; rolling sample SD over 8 weeks including aligned origin,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_mean13,EIA WPULEUS3 U.S. refinery operable capacity utilization; rolling mean over 13 weeks including aligned origin,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_std13,EIA WPULEUS3 U.S. refinery operable capacity utilization; rolling sample SD over 13 weeks including aligned origin,percent,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_pct1,EIA WPULEUS3 U.S. refinery operable capacity utilization; fractional change relative to 1 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_util_pct_pct4,EIA WPULEUS3 U.S. refinery operable capacity utilization; fractional change relative to 4 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl,EIA RWTC Cushing WTI spot price FOB; raw weekly value; lagged by one week at feature construction,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_lag1,EIA RWTC Cushing WTI spot price FOB; raw weekly value; value 1 week(s) earlier; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_lag2,EIA RWTC Cushing WTI spot price FOB; raw weekly value; value 2 week(s) earlier; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_lag4,EIA RWTC Cushing WTI spot price FOB; raw weekly value; value 4 week(s) earlier; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_lag8,EIA RWTC Cushing WTI spot price FOB; raw weekly value; value 8 week(s) earlier; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_mean4,EIA RWTC Cushing WTI spot price FOB; raw weekly value; rolling mean over 4 weeks including aligned origin; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_std4,EIA RWTC Cushing WTI spot price FOB; raw weekly value; rolling sample SD over 4 weeks including aligned origin; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_mean8,EIA RWTC Cushing WTI spot price FOB; raw weekly value; rolling mean over 8 weeks including aligned origin; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_std8,EIA RWTC Cushing WTI spot price FOB; raw weekly value; rolling sample SD over 8 weeks including aligned origin; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_mean13,EIA RWTC Cushing WTI spot price FOB; raw weekly value; rolling mean over 13 weeks including aligned origin; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_std13,EIA RWTC Cushing WTI spot price FOB; raw weekly value; rolling sample SD over 13 weeks including aligned origin; all WTI inputs shifted 1 week first,USD/barrel,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_pct1,EIA RWTC Cushing WTI spot price FOB; raw weekly value; fractional change relative to 1 week(s) earlier; all WTI inputs shifted 1 week first,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,wti_usd_bbl_pct4,EIA RWTC Cushing WTI spot price FOB; raw weekly value; fractional change relative to 4 week(s) earlier; all WTI inputs shifted 1 week first,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd,EIA WCRRIUS2 U.S. refinery net crude oil inputs,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_lag1,EIA WCRRIUS2 U.S. refinery net crude oil inputs; value 1 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_lag2,EIA WCRRIUS2 U.S. refinery net crude oil inputs; value 2 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_lag4,EIA WCRRIUS2 U.S. refinery net crude oil inputs; value 4 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_lag8,EIA WCRRIUS2 U.S. refinery net crude oil inputs; value 8 week(s) earlier,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_mean4,EIA WCRRIUS2 U.S. refinery net crude oil inputs; rolling mean over 4 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_std4,EIA WCRRIUS2 U.S. refinery net crude oil inputs; rolling sample SD over 4 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_mean8,EIA WCRRIUS2 U.S. refinery net crude oil inputs; rolling mean over 8 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_std8,EIA WCRRIUS2 U.S. refinery net crude oil inputs; rolling sample SD over 8 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_mean13,EIA WCRRIUS2 U.S. refinery net crude oil inputs; rolling mean over 13 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_std13,EIA WCRRIUS2 U.S. refinery net crude oil inputs; rolling sample SD over 13 weeks including aligned origin,thousand barrels/day,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_pct1,EIA WCRRIUS2 U.S. refinery net crude oil inputs; fractional change relative to 1 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,refinery_crude_input_kbpd_pct4,EIA WCRRIUS2 U.S. refinery net crude oil inputs; fractional change relative to 4 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover,Positive crude stocks divided by positive refinery inputs,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_lag1,Positive crude stocks divided by positive refinery inputs; value 1 week(s) earlier,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_lag2,Positive crude stocks divided by positive refinery inputs; value 2 week(s) earlier,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_lag4,Positive crude stocks divided by positive refinery inputs; value 4 week(s) earlier,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_lag8,Positive crude stocks divided by positive refinery inputs; value 8 week(s) earlier,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_mean4,Positive crude stocks divided by positive refinery inputs; rolling mean over 4 weeks including aligned origin,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_std4,Positive crude stocks divided by positive refinery inputs; rolling sample SD over 4 weeks including aligned origin,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_mean8,Positive crude stocks divided by positive refinery inputs; rolling mean over 8 weeks including aligned origin,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_std8,Positive crude stocks divided by positive refinery inputs; rolling sample SD over 8 weeks including aligned origin,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_mean13,Positive crude stocks divided by positive refinery inputs; rolling mean over 13 weeks including aligned origin,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_std13,Positive crude stocks divided by positive refinery inputs; rolling sample SD over 13 weeks including aligned origin,days,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_pct1,Positive crude stocks divided by positive refinery inputs; fractional change relative to 1 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,days_cover_pct4,Positive crude stocks divided by positive refinery inputs; fractional change relative to 4 week(s) earlier,ratio,EIA predictor
+data/model_inputs/us_origin_features.csv,cover_change4,Fractional coverage change relative to four weeks earlier,ratio,predictor
+data/model_inputs/us_origin_features.csv,stocks_change4,Fractional stock change relative to four weeks earlier,ratio,predictor
+data/model_inputs/us_origin_features.csv,week_sin,sin(2*pi*ISO week number/52.18),dimensionless,predictor
+data/model_inputs/us_origin_features.csv,week_cos,cos(2*pi*ISO week number/52.18),dimensionless,predictor
+data/model_inputs/us_origin_features.csv,gulf_storm_observations_lag1,Count of storm-track records in union of Gulf region and the two proximity circles; value at prior week,count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_storm_observations_prior4_sum,Count of storm-track records in union of Gulf region and the two proximity circles; sum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_storm_observations_prior4_max,Count of storm-track records in union of Gulf region and the two proximity circles; maximum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_unique_storms_lag1,Number of distinct storms in weekly exposure region; value at prior week,count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_unique_storms_prior4_sum,Number of distinct storms in weekly exposure region; sum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_unique_storms_prior4_max,Number of distinct storms in weekly exposure region; maximum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_max_wind_kt_lag1,Maximum reported wind among exposure-region records; value at prior week,knots,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_max_wind_kt_prior4_sum,Maximum reported wind among exposure-region records; sum over four preceding weeks (excluding current week),knots,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_max_wind_kt_prior4_max,Maximum reported wind among exposure-region records; maximum over four preceding weeks (excluding current week),knots,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_hurricane_observations_lag1,Count of exposure-region track records with wind >=64 knots; value at prior week,count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_hurricane_observations_prior4_sum,Count of exposure-region track records with wind >=64 knots; sum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,gulf_hurricane_observations_prior4_max,Count of exposure-region track records with wind >=64 knots; maximum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,offshore_near_observations_lag1,Count of track records within 350 km of illustrative offshore point; value at prior week,count,NOAA predictor
+data/model_inputs/us_origin_features.csv,offshore_near_observations_prior4_sum,Count of track records within 350 km of illustrative offshore point; sum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,offshore_near_observations_prior4_max,Count of track records within 350 km of illustrative offshore point; maximum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,coast_near_observations_lag1,Count of track records within 250 km of illustrative coastal point; value at prior week,count,NOAA predictor
+data/model_inputs/us_origin_features.csv,coast_near_observations_prior4_sum,Count of track records within 250 km of illustrative coastal point; sum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,coast_near_observations_prior4_max,Count of track records within 250 km of illustrative coastal point; maximum over four preceding weeks (excluding current week),count,NOAA predictor
+data/model_inputs/us_origin_features.csv,cover_q_past104,Rolling historical coverage quantile over 104 weeks including origin; at least 78 valid weeks,days,predictor
+data/model_inputs/us_origin_features.csv,cover_minus_cutoff,Coverage minus rolling cutoff,days,predictor
+data/model_inputs/us_origin_features.csv,cover_ratio_to_cutoff,Coverage divided by rolling cutoff,ratio,predictor
+data/model_inputs/us_origin_features.csv,label,"1 if an eligible origin crosses its frozen coverage threshold within the future horizon, otherwise 0",binary,target
+data/model_inputs/us_origin_features.csv,last_outcome_friday,Last Friday of forecast outcome window; not a predictor,YYYY-MM-DD,metadata
+data/model_inputs/us_origin_features.csv,risk_rule_score,"1 minus coverage/cutoff; ranking baseline, not classifier predictor",ratio,baseline
+data/splits/us_split_assignments.csv,quantile,Historical rolling empirical quantile used for the stress definition,fraction,identifier
+data/splits/us_split_assignments.csv,horizon_weeks,Forecast lead window,weeks,identifier
+data/splits/us_split_assignments.csv,test_era,U.S. test-origin period,years,identifier
+data/splits/us_split_assignments.csv,split,"Train, validation/calibration, or test partition in named scenario",category,assignment
+data/splits/us_split_assignments.csv,date,Forecast-origin Friday,YYYY-MM-DD,identifier
+data/splits/us_split_assignments.csv,last_outcome_friday,Last Friday of forecast outcome window; not a predictor,YYYY-MM-DD,metadata
+data/splits/us_split_assignments.csv,label,"1 if an eligible origin crosses its frozen coverage threshold within the future horizon, otherwise 0",binary,target
+data/splits/jodi_split_assignments.csv,quantile,Historical rolling empirical quantile used for the stress definition,fraction,identifier
+data/splits/jodi_split_assignments.csv,threshold,"Text label of historical quantile (Q10, Q20, Q30)",code,identifier
+data/splits/jodi_split_assignments.csv,setting,"Pooled, unseen-country, or directed market-scale transfer scenario",category,identifier
+data/splits/jodi_split_assignments.csv,era,International test-origin period,years,identifier
+data/splits/jodi_split_assignments.csv,horizon,Forecast lead window,months,identifier
+data/splits/jodi_split_assignments.csv,split,"Train, validation/calibration, or test partition in named scenario",category,assignment
+data/splits/jodi_split_assignments.csv,country,JODI reporting economy code,code,identifier
+data/splits/jodi_split_assignments.csv,month,Forecast-origin reporting month,YYYY-MM,identifier
+data/splits/jodi_split_assignments.csv,last_outcome_month,Last month of forecast outcome window; not a predictor,YYYY-MM,metadata
+data/splits/jodi_split_assignments.csv,label,"1 if an eligible origin crosses its frozen coverage threshold within the future horizon, otherwise 0",binary,target
+data/splits/jodi_split_assignments.csv,event_id,Country and first future threshold-crossing month; populated only for positive labels,text,outcome metadata
+data/splits/jodi_country_groups.csv,era,International test-origin period,years,identifier
+data/splits/jodi_country_groups.csv,country,JODI reporting economy code,code,identifier
+data/splits/jodi_country_groups.csv,unseen_country_group,Fixed partition: held-out test or training/validation,category,assignment
+data/splits/jodi_country_groups.csv,market_scale_group,Median pre-validation refinery intake group: lower 21 or upper 22,category,assignment
+data/splits/jodi_country_groups.csv,historical_median_refinery_intake_kbd,Median positive daily refinery intake strictly before corresponding validation start,thousand barrels/day,derived grouping
+data/model_inputs/jodi_feature_sets.csv,feature,Feature column name,text,feature selection
+data/model_inputs/jodi_feature_sets.csv,SIL,Included as model predictor in SIL configuration,boolean,feature selection
+data/model_inputs/jodi_feature_sets.csv,conventional_XGBoost,Included as model predictor in conventional_XGBoost configuration,boolean,feature selection
+data/model_inputs/jodi_feature_sets.csv,CSA,Included as model predictor in CSA configuration,boolean,feature selection
+data/model_inputs/us_feature_sets.csv,feature,Feature column name,text,feature selection
+data/model_inputs/us_feature_sets.csv,EIA_only,Included as model predictor in EIA_only configuration,boolean,feature selection
+data/model_inputs/us_feature_sets.csv,EIA_NOAA,Included as model predictor in EIA_NOAA configuration,boolean,feature selection
+data/splits/jodi_split_summary.csv,threshold,"Text label of historical quantile (Q10, Q20, Q30)",code,identifier
+data/splits/jodi_split_summary.csv,quantile,Historical rolling empirical quantile used for the stress definition,fraction,identifier
+data/splits/jodi_split_summary.csv,setting,"Pooled, unseen-country, or directed market-scale transfer scenario",category,identifier
+data/splits/jodi_split_summary.csv,era,International test-origin period,years,identifier
+data/splits/jodi_split_summary.csv,horizon,Forecast lead window,months,identifier
+data/splits/jodi_split_summary.csv,train_rows,Number of origin rows in train partition,count,audit
+data/splits/jodi_split_summary.csv,validation_rows,Number of origin rows in validation partition,count,audit
+data/splits/jodi_split_summary.csv,test_rows,Number of origin rows in test partition,count,audit
+data/splits/jodi_split_summary.csv,train_positive,Number of positive labels in train partition,count,audit
+data/splits/jodi_split_summary.csv,validation_positive,Number of positive labels in validation partition,count,audit
+data/splits/jodi_split_summary.csv,test_positive,Number of positive labels in test partition,count,audit
+data/splits/jodi_split_summary.csv,test_prevalence,Fraction of positive test outcomes,fraction,audit
+data/splits/jodi_split_summary.csv,train_countries,Number of represented countries in train partition,count,audit
+data/splits/jodi_split_summary.csv,test_countries,Number of represented countries in test partition,count,audit
+data/splits/jodi_split_summary.csv,distinct_events,Number of distinct positive country/onset-month IDs in test partition,count,audit
+data/splits/us_split_summary.csv,quantile,Historical rolling empirical quantile used for the stress definition,fraction,identifier
+data/splits/us_split_summary.csv,horizon_weeks,Forecast lead window,weeks,identifier
+data/splits/us_split_summary.csv,test_era,U.S. test-origin period,years,identifier
+data/splits/us_split_summary.csv,train_n,Number of origin rows in train partition,count,audit
+data/splits/us_split_summary.csv,train_positive,Number of positive labels in train partition,count,audit
+data/splits/us_split_summary.csv,calibration_n,Number of origin rows in calibration partition,count,audit
+data/splits/us_split_summary.csv,calibration_positive,Number of positive labels in calibration partition,count,audit
+data/splits/us_split_summary.csv,eval_n,Number of origin rows in eval partition,count,audit
+data/splits/us_split_summary.csv,eval_positive,Number of positive labels in eval partition,count,audit

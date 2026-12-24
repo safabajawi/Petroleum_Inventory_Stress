@@ -1,0 +1,10 @@
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+matplotlib
+xlrd
+openpyxl
+requests
+beautifulsoup4
+ipython

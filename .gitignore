@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+.DS_Store
+Thumbs.db
+data/processed/jodi_reconstructed_verified.csv
+jodi_integrated_results/
+jodi_parameter_sensitivity_results/
+jodi_threshold_sensitivity_results/
+jodi_integrated_results.zip
+jodi_parameter_sensitivity_results.zip
+jodi_threshold_sensitivity_results.zip
+us_weekly_results.zip

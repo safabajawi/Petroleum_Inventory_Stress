@@ -1,0 +1,44 @@
+country,country_name,unseen_country_group,pooled_group,scale_group_2020-2022,median_refinery_intake_kbd_2020-2022,scale_group_2023-2025,median_refinery_intake_kbd_2023-2025
+AT,Austria,train_validation,included,small,176.12905,small,177.8226
+AU,Australia,train_validation,included,large,567.5129,large,503.1
+AZ,Azerbaijan,train_validation,included,small,125.40885,small,124.77265
+BE,Belgium,train_validation,included,large,649.8744999999999,large,654.2025
+BG,Bulgaria,held_out_test,included,small,124.72825,small,125.812
+BN,Brunei Darussalam,train_validation,included,small,8.3185,small,6.9188
+CA,Canada,train_validation,included,large,1327.6571,large,1298.1832
+CH,Switzerland,held_out_test,included,small,92.9447,small,67.8933
+CL,Chile,train_validation,included,small,177.2303,small,179.82335
+CZ,Czech Republic,train_validation,included,small,149.08275,small,150.25625
+DE,Germany,train_validation,included,large,1946.0266,large,1918.49935
+DK,Denmark,train_validation,included,small,153.7866,small,154.8739
+DZ,Algeria,train_validation,included,large,513.0,large,521.0
+ES,Spain,train_validation,included,large,1178.74595,large,1205.7033
+FI,Finland,train_validation,included,small,232.8254,small,234.9117
+FR,France,train_validation,included,large,1230.9,large,1186.23225
+GB,United Kingdom,train_validation,included,large,1309.5764,large,1169.7094
+GR,Greece,train_validation,included,large,405.07985,large,421.238
+HR,Croatia,held_out_test,included,small,68.3692,small,67.0013
+HU,Hungary,train_validation,included,small,133.50060000000002,small,135.17855
+IE,Ireland,train_validation,included,small,63.95035,small,63.3026
+IQ,Iraq,train_validation,included,large,493.0,large,536.0
+IT,Italy,train_validation,included,large,1443.90935,large,1384.0994
+JP,Japan,train_validation,included,large,3297.08095,large,3204.2193
+KR,Korea,held_out_test,included,large,2544.70095,large,2632.4245
+LT,Lithuania,train_validation,included,small,187.2013,small,187.32745
+MX,Mexico,train_validation,included,large,1157.1232,large,1101.26355
+NG,Nigeria,held_out_test,included,small,93.0,small,77.0
+NL,Netherlands,held_out_test,included,large,1037.6629,large,1041.33295
+NO,Norway,train_validation,included,small,297.6349,small,299.6
+PE,Peru,train_validation,included,small,154.18175,small,153.07365
+PH,Philippines,train_validation,included,small,187.75695,small,189.0667
+PL,Poland,held_out_test,included,large,482.1778,large,495.7208
+PT,Portugal,train_validation,included,small,244.8794,small,245.17105
+RO,Romania,train_validation,included,small,218.6134,small,221.83735
+SA,Saudi Arabia,train_validation,included,large,1851.5,large,1990.0
+SE,Sweden,train_validation,included,small,402.9419,small,400.9129
+SK,Slovakia,train_validation,included,small,118.1194,small,117.9894
+TH,Thailand,train_validation,included,large,1007.79625,large,1018.46375
+TR,Turkey,train_validation,included,large,433.6658,large,460.4377
+TW,Chinese Taipei,held_out_test,included,large,868.9895,large,866.57855
+US,United States of America,train_validation,included,large,15317.82255,large,15455.2419
+ZA,South Africa,held_out_test,included,large,453.5739,large,447.68745
